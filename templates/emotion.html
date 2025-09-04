@@ -1,0 +1,114 @@
+{% extends 'base.html' %}
+
+{% block title %}Emotion Detection - Women's Safety App{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12 mb-4">
+        <div class="card">
+            <div class="card-header">
+                <h3 class="mb-0">Emotion Detection</h3>
+            </div>
+            <div class="card-body">
+                <p class="lead">This feature uses your camera to detect facial expressions and identify your emotional state.</p>
+                <p>If negative emotions like fear, anger, or sadness are detected repeatedly, the app will suggest sending an SOS alert to your emergency contacts.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-lg-8 mx-auto mb-4">
+        <div class="card">
+            <div class="card-body">
+                <div id="emotion-container" class="camera-container">
+                    <video id="video" autoplay></video>
+                    <canvas id="canvas" style="display: none;"></canvas>
+                    <div id="emotion-label" class="emotion-label">Initializing...</div>
+                </div>
+                
+                <div id="emotion-alert" class="alert alert-warning mt-4 d-none">
+                    <h4 class="alert-heading"><i class="fas fa-exclamation-triangle me-2"></i>Distress Detected</h4>
+                    <p>We've detected signs of distress in your emotional state. Are you okay?</p>
+                    <hr>
+                    <div class="d-flex justify-content-between">
+                        <button class="btn btn-secondary">I'm Fine</button>
+                        <button class="btn btn-danger">Send SOS Alert</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-lg-4 mb-4">
+        <div class="card">
+            <div class="card-header">
+                <h4 class="mb-0">How It Works</h4>
+            </div>
+            <div class="card-body">
+                <ol class="mb-0">
+                    <li class="mb-2">The app uses your camera to capture your facial expressions.</li>
+                    <li class="mb-2">Advanced algorithms analyze your expressions to determine your emotional state.</li>
+                    <li class="mb-2">If negative emotions are detected repeatedly, the app will suggest sending an SOS alert.</li>
+                    <li>You can always manually trigger an SOS alert using the button in the bottom-right corner.</li>
+                </ol>
+            </div>
+        </div>
+        
+        <div class="card mt-4">
+            <div class="card-header">
+                <h4 class="mb-0">Privacy Information</h4>
+            </div>
+            <div class="card-body">
+                <p class="mb-1"><i class="fas fa-check-circle text-success me-2"></i>Your video feed is processed locally on your device.</p>
+                <p class="mb-1"><i class="fas fa-check-circle text-success me-2"></i>No images or videos are stored or transmitted.</p>
+                <p class="mb-1"><i class="fas fa-check-circle text-success me-2"></i>Only emotional state data is sent to our servers.</p>
+                <p class="mb-0"><i class="fas fa-check-circle text-success me-2"></i>You can stop the emotion detection at any time by leaving this page.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card bg-light">
+            <div class="card-body">
+                <h4 class="mb-3">Emotional State Information</h4>
+                <div class="row">
+                    <div class="col-md-4 mb-3 mb-md-0">
+                        <div class="card">
+                            <div class="card-body">
+                                <h5 class="card-title text-success">Positive Emotions</h5>
+                                <p class="card-text">Happy, Surprised, Calm</p>
+                                <p class="mb-0 text-muted small">These emotions indicate you're likely in a good state of mind.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-3 mb-md-0">
+                        <div class="card">
+                            <div class="card-body">
+                                <h5 class="card-title text-warning">Neutral Emotions</h5>
+                                <p class="card-text">Neutral</p>
+                                <p class="mb-0 text-muted small">A neutral state doesn't trigger any alerts.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card">
+                            <div class="card-body">
+                                <h5 class="card-title text-danger">Negative Emotions</h5>
+                                <p class="card-text">Sad, Angry, Fear</p>
+                                <p class="mb-0 text-muted small">These emotions, if persistent, may trigger safety alerts.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/emotion.js') }}"></script>
+{% endblock %}

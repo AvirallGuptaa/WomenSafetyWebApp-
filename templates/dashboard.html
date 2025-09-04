@@ -1,0 +1,136 @@
+{% extends 'base.html' %}
+
+{% block title %}Dashboard - Women's Safety App{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12 mb-4">
+        <div class="card">
+            <div class="card-header">
+                <h3 class="mb-0">Welcome, {{ user.name }}!</h3>
+            </div>
+            <div class="card-body">
+                <p class="lead">This is your safety dashboard. From here, you can access all the features of the Women's Safety App.</p>
+                <p>In case of emergency, press the SOS button in the bottom right corner of the screen.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-6 mb-4">
+        <div class="card h-100">
+            <div class="card-header">
+                <h4 class="mb-0">Your Current Location</h4>
+            </div>
+            <div class="card-body">
+                <div id="map" style="height: 300px;"></div>
+                <div class="form-check form-switch mt-3">
+                    <input class="form-check-input" type="checkbox" id="location-sharing" {% if user.location_sharing %}checked{% endif %}>
+                    <label class="form-check-label" for="location-sharing">Enable Location Sharing</label>
+                </div>
+                <p class="form-text">When enabled, your emergency contacts can see your location during an SOS alert.</p>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-6 mb-4">
+        <div class="card h-100">
+            <div class="card-header">
+                <h4 class="mb-0">Emergency Contacts</h4>
+            </div>
+            <div class="card-body">
+                <div class="list-group">
+                    {% for contact in user.emergency_contacts %}
+                        <div class="list-group-item list-group-item-action">
+                            <div class="d-flex w-100 justify-content-between">
+                                <h5 class="mb-1">{{ contact.name }}</h5>
+                                <div>
+                                    <a href="{{ url_for('edit_contact', contact_id=contact.id) }}" class="btn btn-sm btn-outline-primary">
+                                        <i class="fas fa-edit"></i>
+                                    </a>
+                                    <form class="d-inline confirm-form" action="{{ url_for('delete_contact', contact_id=contact.id) }}" method="POST">
+                                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                                        <button type="submit" class="btn btn-sm btn-outline-danger">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    </form>
+                                </div>
+                            </div>
+                            <p class="mb-1">{{ contact.email }}</p>
+                            <small>{{ contact.phone }}</small>
+                        </div>
+                    {% endfor %}
+                    
+                    {% if user.emergency_contacts|length < 3 %}
+                        <a href="{{ url_for('add_contact') }}" class="list-group-item list-group-item-action text-center text-primary">
+                            <i class="fas fa-plus me-2"></i>Add Emergency Contact
+                        </a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-4 mb-4">
+        <div class="card h-100">
+            <div class="card-body text-center">
+                <div class="rounded-circle bg-primary bg-opacity-10 p-3 mx-auto mb-3" style="width: 80px; height: 80px;">
+                    <i class="fas fa-smile text-primary" style="font-size: 2rem;"></i>
+                </div>
+                <h4>Emotion Detection</h4>
+                <p>Use your camera to detect emotions and get alerts when you're in distress.</p>
+                <a href="{{ url_for('emotion_detection') }}" class="btn btn-outline-primary">Try Emotion Detection</a>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4 mb-4">
+        <div class="card h-100">
+            <div class="card-body text-center">
+                <div class="rounded-circle bg-primary bg-opacity-10 p-3 mx-auto mb-3" style="width: 80px; height: 80px;">
+                    <i class="fas fa-newspaper text-primary" style="font-size: 2rem;"></i>
+                </div>
+                <h4>Safety News</h4>
+                <p>Stay informed with the latest news and updates about women's safety.</p>
+                <a href="{{ url_for('news') }}" class="btn btn-outline-primary">View Safety News</a>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4 mb-4">
+        <div class="card h-100">
+            <div class="card-body text-center">
+                <div class="rounded-circle bg-primary bg-opacity-10 p-3 mx-auto mb-3" style="width: 80px; height: 80px;">
+                    <i class="fas fa-user-cog text-primary" style="font-size: 2rem;"></i>
+                </div>
+                <h4>Profile Settings</h4>
+                <p>Update your personal information and manage your account settings.</p>
+                <a href="{{ url_for('profile') }}" class="btn btn-outline-primary">Edit Profile</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card bg-danger text-white">
+            <div class="card-body d-flex align-items-center justify-content-between">
+                <div>
+                    <h4 class="mb-1">Emergency SOS</h4>
+                    <p class="mb-0">In case of emergency, press the SOS button to alert your emergency contacts.</p>
+                </div>
+                <button onclick="triggerSOS()" class="btn btn-outline-light btn-lg">
+                    <i class="fas fa-exclamation-triangle me-2"></i>Send SOS Alert
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/geolocation.js') }}"></script>
+{% endblock %}

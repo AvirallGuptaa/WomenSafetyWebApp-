@@ -1,0 +1,137 @@
+{% extends 'base.html' %}
+
+{% block title %}Safety News - Women's Safety App{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12 mb-4">
+        <div class="card">
+            <div class="card-header">
+                <h3 class="mb-0">Women's Safety News</h3>
+            </div>
+            <div class="card-body">
+                <p class="lead">Stay informed with the latest news, articles, and updates related to women's safety.</p>
+                
+                <!-- Search and Filter -->
+                <form action="{{ url_for('news') }}" method="GET" class="row g-3 mb-4">
+                    <div class="col-md-6">
+                        <div class="input-group">
+                            <input type="text" class="form-control" name="query" placeholder="Search news..." value="{{ query }}">
+                            <button class="btn btn-primary" type="submit">
+                                <i class="fas fa-search"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <select class="form-select" name="category" onchange="this.form.submit()">
+                            <option value="">All Categories</option>
+                            <option value="policy" {% if category == 'policy' %}selected{% endif %}>Policy & Government</option>
+                            <option value="technology" {% if category == 'technology' %}selected{% endif %}>Technology</option>
+                            <option value="events" {% if category == 'events' %}selected{% endif %}>Events</option>
+                        </select>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    {% if news %}
+        {% for article in news %}
+            <div class="col-md-4 mb-4">
+                <div class="card news-card h-100">
+                    <div class="news-img-container">
+                        {% if article.urlToImage %}
+                            <div class="bg-light d-flex align-items-center justify-content-center h-100">
+                                <i class="fas fa-newspaper text-muted" style="font-size: 3rem;"></i>
+                            </div>
+                        {% else %}
+                            <div class="bg-light d-flex align-items-center justify-content-center h-100">
+                                <i class="fas fa-newspaper text-muted" style="font-size: 3rem;"></i>
+                            </div>
+                        {% endif %}
+                    </div>
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <span class="badge bg-primary">{{ article.category|title }}</span>
+                            <small class="news-date">{{ article.publishedAt }}</small>
+                        </div>
+                        <h5 class="card-title">{{ article.title }}</h5>
+                        <p class="card-text">{{ article.description }}</p>
+                    </div>
+                    <div class="card-footer">
+                        <a href="{{ article.url }}" target="_blank" class="btn btn-outline-primary">Read Full Article</a>
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+    {% else %}
+        <div class="col-12">
+            <div class="card">
+                <div class="card-body text-center py-5">
+                    <i class="fas fa-newspaper mb-3" style="font-size: 3rem; color: #ccc;"></i>
+                    <h4>No News Articles Found</h4>
+                    <p class="text-muted">Try changing your search criteria or check back later for updates.</p>
+                </div>
+            </div>
+        </div>
+    {% endif %}
+</div>
+
+{% if news and news|length > 6 %}
+    <div class="row mt-3">
+        <div class="col-12 d-flex justify-content-center">
+            <nav aria-label="Page navigation">
+                <ul class="pagination">
+                    <li class="page-item disabled">
+                        <a class="page-link" href="#" tabindex="-1" aria-disabled="true">Previous</a>
+                    </li>
+                    <li class="page-item active"><a class="page-link" href="#">1</a></li>
+                    <li class="page-item"><a class="page-link" href="#">2</a></li>
+                    <li class="page-item"><a class="page-link" href="#">3</a></li>
+                    <li class="page-item">
+                        <a class="page-link" href="#">Next</a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </div>
+{% endif %}
+
+<div class="row mt-4">
+    <div class="col-12">
+        <div class="card bg-light">
+            <div class="card-body">
+                <h4>Safety Resources</h4>
+                <div class="row mt-3">
+                    <div class="col-md-4 mb-3 mb-md-0">
+                        <h5><i class="fas fa-book-reader text-primary me-2"></i>Educational Resources</h5>
+                        <ul class="list-unstyled">
+                            <li><a href="#">Self-Defense Techniques</a></li>
+                            <li><a href="#">Personal Safety Guidelines</a></li>
+                            <li><a href="#">Understanding Legal Rights</a></li>
+                        </ul>
+                    </div>
+                    <div class="col-md-4 mb-3 mb-md-0">
+                        <h5><i class="fas fa-phone-alt text-primary me-2"></i>Helpline Numbers</h5>
+                        <ul class="list-unstyled">
+                            <li>Women's Helpline: <strong>1-800-799-7233</strong></li>
+                            <li>Emergency: <strong>911</strong></li>
+                            <li>Domestic Violence: <strong>1-800-799-7233</strong></li>
+                        </ul>
+                    </div>
+                    <div class="col-md-4">
+                        <h5><i class="fas fa-map-marker-alt text-primary me-2"></i>Safe Locations</h5>
+                        <ul class="list-unstyled">
+                            <li><a href="#">Women's Shelters</a></li>
+                            <li><a href="#">Police Stations</a></li>
+                            <li><a href="#">Safe Public Spaces</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,131 @@
+{% extends 'base.html' %}
+
+{% block title %}Women's Safety App - Home{% endblock %}
+
+{% block content %}
+<div class="row align-items-center">
+    <div class="col-lg-6 mb-4 mb-lg-0">
+        <h1 class="display-4 fw-bold mb-4">Empowering Women Through Safety Technology</h1>
+        <p class="lead mb-4">The Women's Safety App is designed to help women feel safer in their daily lives. With features like emergency SOS alerts, live location sharing, and emotion detection, we provide peace of mind when you need it most.</p>
+        
+        <div class="d-grid gap-2 d-md-flex">
+            {% if 'user_id' not in session %}
+                <a href="{{ url_for('register') }}" class="btn btn-primary btn-lg px-4 me-md-2">Get Started</a>
+                <a href="{{ url_for('login') }}" class="btn btn-outline-primary btn-lg px-4">Log In</a>
+            {% else %}
+                <a href="{{ url_for('dashboard') }}" class="btn btn-primary btn-lg px-4 me-md-2">Go to Dashboard</a>
+            {% endif %}
+        </div>
+    </div>
+    <div class="col-lg-6">
+        <div class="card border-0 shadow-lg">
+            <div class="card-body p-4">
+                <div class="row text-center">
+                    <div class="col-md-4 mb-4 mb-md-0">
+                        <div class="rounded-circle bg-primary bg-opacity-10 p-3 mx-auto mb-3" style="width: 80px; height: 80px;">
+                            <i class="fas fa-bell text-primary" style="font-size: 2rem;"></i>
+                        </div>
+                        <h5>SOS Alerts</h5>
+                        <p class="text-muted">Send emergency alerts to your trusted contacts</p>
+                    </div>
+                    <div class="col-md-4 mb-4 mb-md-0">
+                        <div class="rounded-circle bg-primary bg-opacity-10 p-3 mx-auto mb-3" style="width: 80px; height: 80px;">
+                            <i class="fas fa-map-marker-alt text-primary" style="font-size: 2rem;"></i>
+                        </div>
+                        <h5>Location Sharing</h5>
+                        <p class="text-muted">Share your live location with trusted contacts</p>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="rounded-circle bg-primary bg-opacity-10 p-3 mx-auto mb-3" style="width: 80px; height: 80px;">
+                            <i class="fas fa-smile text-primary" style="font-size: 2rem;"></i>
+                        </div>
+                        <h5>Emotion Detection</h5>
+                        <p class="text-muted">Detect emotions and get alerts when needed</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<hr class="my-5">
+
+<div class="row">
+    <div class="col-12">
+        <h2 class="text-center mb-5">How It Works</h2>
+    </div>
+    <div class="col-md-4 mb-4">
+        <div class="card h-100">
+            <div class="card-body">
+                <div class="text-center mb-3">
+                    <span class="display-4 text-primary fw-bold">1</span>
+                </div>
+                <h4 class="card-title text-center">Set Up Your Account</h4>
+                <p class="card-text">Register and add at least three emergency contacts who will be notified in case of an emergency.</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 mb-4">
+        <div class="card h-100">
+            <div class="card-body">
+                <div class="text-center mb-3">
+                    <span class="display-4 text-primary fw-bold">2</span>
+                </div>
+                <h4 class="card-title text-center">Use the Features</h4>
+                <p class="card-text">Use the SOS button in emergencies, share your location, check safety news, and try emotion detection.</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 mb-4">
+        <div class="card h-100">
+            <div class="card-body">
+                <div class="text-center mb-3">
+                    <span class="display-4 text-primary fw-bold">3</span>
+                </div>
+                <h4 class="card-title text-center">Stay Safe</h4>
+                <p class="card-text">In an emergency, pressing the SOS button will send alerts and your location to your emergency contacts.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<hr class="my-5">
+
+<div class="row align-items-center">
+    <div class="col-12 mb-4">
+        <h2 class="text-center">Safety Tips</h2>
+    </div>
+    <div class="col-md-6 mb-4">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title"><i class="fas fa-street-view text-primary me-2"></i>Be Aware of Your Surroundings</h5>
+                <p class="card-text">Always stay alert and aware of your surroundings, especially when walking alone or in unfamiliar areas.</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6 mb-4">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title"><i class="fas fa-mobile-alt text-primary me-2"></i>Keep Your Phone Charged</h5>
+                <p class="card-text">Ensure your phone is always charged when going out, so you can call for help if needed.</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6 mb-4">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title"><i class="fas fa-users text-primary me-2"></i>Travel in Groups</h5>
+                <p class="card-text">Whenever possible, travel with friends or in groups, especially at night or in less populated areas.</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6 mb-4">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title"><i class="fas fa-comment-alt text-primary me-2"></i>Share Your Plans</h5>
+                <p class="card-text">Let someone know your plans, including where you're going and when you expect to return.</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
