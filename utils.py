@@ -149,14 +149,22 @@ def send_emergency_sms(user_name, recipient_phone, latitude, longitude):
             
         # Send SMS using Twilio
         from twilio.rest import Client
-        client = Client(twilio_account_sid, twilio_auth_token)
-        message_obj = client.messages.create(
-            body=message,
-            from_=twilio_phone_number,
-            to=recipient_phone
-        )
+        # client = Client(twilio_account_sid, twilio_auth_token)
+        # message_obj = client.messages.create(
+        #     body=message,
+        #     from_=twilio_phone_number,
+        #     to=+918965959798
+        # )
+        account_sid = twilio_account_sid
+        auth_token = twilio_auth_token
+        client = Client(account_sid, auth_token)
+        message = client.messages.create(
+        messaging_service_sid='MG3f65dcc44dbcb61a65ea246a3b4dd794',
+        body=message,
+        to=recipient_phone
+         )
         
-        logger.info(f"Emergency SMS sent to {recipient_phone} with SID: {message_obj.sid}")
+        logger.info(f"Emergency SMS sent to {recipient_phone}")
         return True
     except Exception as e:
         logger.error(f"Failed to send emergency SMS: {str(e)}")

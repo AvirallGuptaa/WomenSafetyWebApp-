@@ -14,6 +14,7 @@ from tensorflow.keras.preprocessing import image
 from utils import send_emergency_email, send_emergency_sms
 from forms import LoginForm, RegistrationForm, EmergencyContactForm, ProfileForm
 from models import User, EmergencyContact
+from pymongo import MongoClient
 
 # Configure logging
 logging.basicConfig(level=logging.DEBUG)
@@ -23,7 +24,9 @@ logger = logging.getLogger(__name__)
 app = Flask(__name__)
 app.secret_key = os.environ.get("SESSION_SECRET", secrets.token_hex(16))
 csrf = CSRFProtect(app)
-
+client=MongoClient(os.getenv("MONGO_URI"))
+db=client['women_safety']
+users=db['users']
 # In-memory database
 db = {
     'users': {},  # userid -> user_data
@@ -98,6 +101,7 @@ def register():
         
         # Store user in database
         db['users'][user_id] = new_user
+        users.insert_one(new_user)
         
         flash('Registration successful! Please log in.', 'success')
         return redirect(url_for('login'))
@@ -293,7 +297,7 @@ def sos_alert():
                 latitude,
                 longitude
             )
-            
+            print('======================================================================',contact['phone'])
             # Send SMS alert
             send_emergency_sms(
                 user['name'],
@@ -383,11 +387,14 @@ def detect_emotion():
             face_image = cv2.resize(face_roi, (48, 48))
             face_image = image.img_to_array(face_image)
             face_image = np.expand_dims(face_image, axis=0)
-            
+            print('---------------------------------------------')
             # Predict emotion
             predictions = model_best.predict(face_image)
             emotion_label = class_names[np.argmax(predictions)]
             confidence_score = np.max(predictions)
+            print('------------------------------',emotion_label)
+            if(emotion_label==' Sad'):
+                sos_alert()
             
             return jsonify({
                 'status': 'success',
@@ -466,26 +473,26 @@ def news():
             # In a real app, we'd make an an actual API call
             sample_news = [
                 {
-                    'title': 'New Women Safety App Launched',
+                    'title': 'A new app designed for women safety',
                     'description': 'A new app designed to improve women\'s safety has been launched nationwide.',
-                    'url': 'https://example.com/news/1',
-                    'urlToImage': 'https://via.placeholder.com/300',
+                    'url': 'https://sleepyclasses.com/womens-safety-in-india/',
+                    'urlToImage': 'https://res.cloudinary.com/dww37x72g/image/upload/v1763057387/w3_uxnlq1.jpg',
                     'publishedAt': '2023-05-15T09:30:00Z',
                     'category': 'technology'
                 },
                 {
                     'title': 'Government Announces New Safety Measures for Women',
                     'description': 'The government has announced new measures to enhance women\'s safety in public places.',
-                    'url': 'https://example.com/news/2',
-                    'urlToImage': 'https://via.placeholder.com/300',
+                    'url': 'https://www.mha.gov.in/en/divisionofmha/women-safety-division',
+                    'urlToImage': 'https://res.cloudinary.com/dww37x72g/image/upload/v1763057249/w2_gcz3ri.jpg',
                     'publishedAt': '2023-05-14T12:45:00Z',
                     'category': 'policy'
                 },
                 {
                     'title': 'Self-Defense Workshop for Women',
                     'description': 'A series of self-defense workshops for women is being organized across the city.',
-                    'url': 'https://example.com/news/3',
-                    'urlToImage': 'https://via.placeholder.com/300',
+                    'url': 'https://invictus.in/self-defence-training/',
+                    'urlToImage': 'https://res.cloudinary.com/dww37x72g/image/upload/v1763057164/w1_hwpfhy.jpg',
                     'publishedAt': '2023-05-13T15:20:00Z',
                     'category': 'events'
                 }

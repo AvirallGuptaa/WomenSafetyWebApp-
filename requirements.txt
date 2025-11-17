@@ -25,3 +25,7 @@ geocoder==1.38.1
 pillow==10.2.0
 
 gunicorn==21.2.0  # Useful if deploying
+Flask==2.2.5
+Flask-WTF==1.1.1
+
+pymongo==4.6.1
